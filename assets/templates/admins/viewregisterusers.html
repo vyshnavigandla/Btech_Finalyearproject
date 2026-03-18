@@ -1,0 +1,146 @@
+{% extends 'admins/adminbase.html' %}
+{% load static %}
+
+{% block contents %}
+
+<section class="we-do py-5">
+    <div class="container">
+        <div class="we-do-details shadow p-4 rounded bg-white">
+            <div class="section-header text-center mb-4">
+                <h2 class="font-weight-bold text-primary">View Registered Users</h2>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered bg-white text-dark rounded">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th>S.No</th>
+                            <th>Name</th>
+                            <th>Login ID</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>Locality</th>
+                            <th>Status</th>
+                            <th>Activate</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr class="user-row user-row-{{ forloop.counter|divisibleby:2|yesno:'even,odd' }}">
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ i.name }}</td>
+                            <td>{{ i.loginid }}</td>
+                            <td>{{ i.mobile }}</td>
+                            <td>{{ i.email }}</td>
+                            <td>{{ i.locality }}</td>
+                            <td>
+                                {% if i.status == 'waiting' %}
+                                <span class="badge badge-warning">Waiting</span>
+                                {% else %}
+                                <span class="badge badge-success">Activated</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if i.status == 'waiting' %}
+                                <a class="btn btn-sm btn-success shadow-sm px-3 py-1" href="/ActivaUsers/?uid={{ i.id }}">Activate</a>
+                                {% else %}
+                                <span class="text-muted">Activated</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a class="btn btn-sm btn-danger shadow-sm px-3 py-1" href="/DeleteUsers/?uid={{ i.id }}">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .we-do {
+        padding: 50px 0;
+    }
+
+    .we-do-details {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+        color: #007bff;
+    }
+
+    .table {
+        margin-top: 20px;
+        border-collapse: collapse;
+        width: 100%;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .table th,
+    .table td {
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #ddd;
+        padding: 15px;
+    }
+
+    .table th {
+        background-color: #007bff;
+        color: #fff;
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+
+    .table td {
+        font-size: 0.9rem;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+        border-radius: 12px;
+    }
+
+    .btn {
+        font-size: 0.85rem;
+        padding: 5px 10px;
+    }
+
+    .btn:hover {
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border: none;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+    }
+
+    /* Row coloring for tuples */
+    .user-row-even {
+        background-color: #f9f9f9;
+    }
+
+    .user-row-odd {
+        background-color: #e9ecef;
+    }
+</style>

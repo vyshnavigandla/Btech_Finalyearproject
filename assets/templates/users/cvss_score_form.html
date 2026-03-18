@@ -1,0 +1,140 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+
+<section id="services" class="py-3">
+    <div class="container">
+        <h2 class="text-center mb-4 text-dark">National Institute of Standards and Technology</h2>
+
+        <div class="card shadow-lg p-4">
+            <div class="text-center">
+                <h2 class="mb-4 text-dark">Common Vulnerability Scoring System (CVSS) Evaluation</h2>
+                <h3 class="font-weight-bold">CVSS Rating is : <span class="text-danger">{{cvss}}</span></h3>
+            </div>
+
+            <form action="{% url 'CalculateCVSSScore' %}" method="post" class="mt-4">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Attack Vector</label>
+                        <select class="form-control custom-select" name="attackVector" required>
+                            <option value="">--- Select Attack Vector ---</option>
+                            <option value="N">Network</option>
+                            <option value="A">Adjacent</option>
+                            <option value="L">Local</option>
+                            <option value="P">Physical</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Attack Complexity</label>
+                        <select class="form-control custom-select" name="attackComplexity" required>
+                            <option value="">--- Select Attack Complexity ---</option>
+                            <option value="L">Low</option>
+                            <option value="H">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Privileges Required</label>
+                        <select class="form-control custom-select" name="privilegesRequire" required>
+                            <option value="">--- Select Privileges Required ---</option>
+                            <option value="N">None</option>
+                            <option value="H">High</option>
+                            <option value="L">Low</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">User Interaction</label>
+                        <select class="form-control custom-select" name="userInteraction" required>
+                            <option value="">--- Select User Interaction ---</option>
+                            <option value="N">None</option>
+                            <option value="R">Required</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Scope</label>
+                        <select class="form-control custom-select" name="scope" required>
+                            <option value="">--- Select Scope ---</option>
+                            <option value="U">Unchanged</option>
+                            <option value="C">Changed</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Confidentiality Impact</label>
+                        <select class="form-control custom-select" name="confidentialityImpact" required>
+                            <option value="">--- Select Confidentiality Impact ---</option>
+                            <option value="N">None</option>
+                            <option value="H">High</option>
+                            <option value="L">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Integrity Impact</label>
+                        <select class="form-control custom-select" name="integrityImpact" required>
+                            <option value="">--- Select Integrity Impact ---</option>
+                            <option value="N">None</option>
+                            <option value="H">High</option>
+                            <option value="L">Low</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Availability Impact</label>
+                        <select class="form-control custom-select" name="availabilityImpact" required>
+                            <option value="">--- Select Availability Impact ---</option>
+                            <option value="N">None</option>
+                            <option value="H">High</option>
+                            <option value="L">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-lg btn-primary text-white shadow-sm px-5 py-2 font-weight-bold">
+                        Calculate CVSS Score
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<style>
+    .card {
+        max-width: 1000px; /* Keeps layout uniform */
+        margin: 0 auto;
+    }
+    
+    .container {
+        max-width: 1100px;
+    }
+
+    .form-control {
+        height: 45px; /* Adjust input height for better visibility */
+        padding-left: 12px !important; /* Align text inside input */
+        font-size: 16px; /* Make text clearly readable */
+    }
+
+    .custom-select {
+        background-position: right 10px center; /* Align dropdown arrow */
+        padding-left: 15px !important; /* Align dropdown text */
+    }
+
+    .form-group {
+        margin-bottom: 20px; /* Ensures consistent spacing */
+    }
+
+    label {
+        display: block;
+        font-size: 16px;
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{%extends 'admins/adminbase.html'%}
+{%block contents%}
+
+<style>
+    .custom-card {
+        background: linear-gradient(135deg, rgb(251, 252, 254), hwb(300 95% 5%));
+        color: #170101;
+        border-radius: 10px;
+        padding: 20px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .custom-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .custom-card h5 {
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .custom-card p {
+        font-size: 14px;
+        text-align: justify;
+    }
+</style>
+
+<section id="services" class="py-2">
+    <div class="container">
+        <h2 class="text-center mb-4">National Institute of Standards and Technology</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm custom-card">
+                    <div class="card-body">
+                        <h5 class="card-title">The Importance of Training Cybersecurity Personnel</h5>
+                        <p class="card-text">
+                            As technology advances, cyber threats continue to evolve. Training skilled professionals is 
+                            essential to strengthening critical infrastructure and preventing security breaches.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm custom-card">
+                    <div class="card-body">
+                        <h5 class="card-title">How Organizations Defend Against Cyber Attacks</h5>
+                        <p class="card-text">
+                            Protecting networks involves multiple steps, starting with risk assessments to identify weaknesses. 
+                            Organizations then implement security measures to reduce vulnerabilities and prevent attacks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm custom-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Reducing Malware Risks in IT and OT Systems</h5>
+                        <p class="card-text">
+                            Detecting and eliminating malware is key to cybersecurity. Organizations use advanced detection 
+                            techniques to identify threats early and prevent damage to their systems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{%endblock%}
